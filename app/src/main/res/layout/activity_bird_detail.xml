@@ -1,0 +1,120 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".BirdDetailActivity">
+
+    <!-- Sección de Estado NFC y Mensajes -->
+    <TextView
+        android:id="@+id/statusTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:background="@android:color/holo_blue_light"
+        android:padding="12dp"
+        android:text="@string/acerca_un_tag_nfc_para_leer_los_datos_del_ave"
+        android:textAlignment="center"
+        android:textColor="@android:color/white"
+        android:textSize="16sp" />
+
+    <!-- Tarjeta Principal del Ave -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="330dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp">
+
+        <LinearLayout
+            android:layout_width="330dp"
+            android:layout_height="369dp"
+            android:onClick="onClick"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Nombre del Ave -->
+
+            <!-- Imagen del Ave (Interactivo: solo la imagen) -->
+
+            <TextView
+                android:id="@+id/birdNameTextView"
+                android:layout_width="300dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="10dp"
+                android:text="Esperando lectura de Tag..."
+                android:textAlignment="center"
+                android:textColor="#333333"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/birdImageView"
+                android:layout_width="300dp"
+                android:layout_height="286dp"
+                android:layout_marginBottom="16dp"
+                android:background="#DDDDDD"
+                android:contentDescription="Imagen del ave leída por NFC"
+                android:scaleType="center"
+                android:src="@drawable/ic_placeholder_bird" />
+
+            <!-- Controles Interactivos -->
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Ficha Técnica (Contenido del TXT) - Se muestra u oculta al tocar el botón -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="75dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/dataSheetButton"
+            android:layout_width="172dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#508342"
+            android:onClick="onClick"
+            android:text="Ve la informacion"
+            android:visibility="visible"
+            tools:visibility="visible" />
+
+        <Button
+            android:id="@+id/playSongButton"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#9B5050"
+            android:onClick="onClick"
+            android:text="Escucha el canto"
+            android:visibility="visible"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp">
+
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/dataSheetTextView"
+        android:layout_width="318dp"
+        android:layout_height="168dp"
+        android:padding="16dp"
+        android:text="Aquí aparecerá la ficha técnica (ubicación y ecosistema) al pulsar el botón 'Ver Ficha Técnica'."
+        android:textColor="#555555"
+        android:textSize="14sp"
+        android:visibility="invisible"
+        tools:text="Ubicación: Selvas tropicales.\nEcosistema: Bosque primario denso.\nPeligro: Casi amenazada."
+        tools:visibility="invisible" />
+
+</LinearLayout>

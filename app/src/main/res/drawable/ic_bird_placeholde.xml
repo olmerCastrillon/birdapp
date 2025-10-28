@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Un contorno simple de un pájaro o una montaña para representar un marcador de posición -->
+    <path
+        android:fillColor="#BDBDBD"
+        android:pathData="M20,2H4C2.9,2 2,2.9 2,4v16c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V4C22,2.9 21.1,2 20,2zM20,20H4V4h16V20zM17.5,8c0.69,0 1.25,-0.56 1.25,-1.25S18.19,5.5 17.5,5.5S16.25,6.06 16.25,6.75S16.81,8 17.5,8zM15,18l-3.5,-4.5L8.5,18H15zM4,18h2.67l3.5,-4.5L13.83,17l3.5,-4.5L20,18V4H4V18z" />
+</vector>

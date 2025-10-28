@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Bird App</string>
+    <string name="reproducir_canto">Reproducir Canto 🎵</string>
+    <string name="acerca_un_tag_nfc_para_leer_los_datos_del_ave">Acerca un Tag NFC para leer los datos del ave.</string>
+</resources>

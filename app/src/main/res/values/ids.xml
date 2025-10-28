@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="birdImageView" type="id" />
+    <item name="nameTextView" type="id" />
+    <item name="dataSheetTextView" type="id" />
+    <item name="statusTextView" type="id" />
+    <item name="birdNameTextView" type="id" />
+    <item name="dataSheetButton" type="id" />
+    <item name="playSongButton" type="id" />
+</resources>
