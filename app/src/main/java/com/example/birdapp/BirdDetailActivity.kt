@@ -29,6 +29,11 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 import retrofit2.http.Url
 
+import android.app.DownloadManager
+import android.content.Context
+import android.net.Uri
+import android.os.Environment
+
 
 // 1. Data Class para la respuesta JSON
 data class BirdData(
@@ -56,6 +61,7 @@ class BirdDetailActivity : AppCompatActivity(), View.OnClickListener {
     private lateinit var retrofitService: BirdService
     private lateinit var playSongButton: Button
     private lateinit var dataSheetButton: Button
+    private lateinit var BotonDescarga: Button
     private var currentSongUrl: String = ""
 
     // URL base por defecto, usada para configurar Retrofit.
@@ -75,6 +81,7 @@ class BirdDetailActivity : AppCompatActivity(), View.OnClickListener {
         statusTextView = findViewById(R.id.statusTextView)
         playSongButton = findViewById(R.id.dataSheetButton)
         dataSheetButton = findViewById(R.id.dataSheetButton)
+        BotonDescarga = findViewById(R.id.buttonDescargaSonido)
         //dataSheetTextView.visibility= View.VISIBLE
         playSongButton.visibility = View.VISIBLE
 
@@ -179,6 +186,32 @@ class BirdDetailActivity : AppCompatActivity(), View.OnClickListener {
         mediaPlayer?.stop()
         mediaPlayer?.release()
         mediaPlayer = null
+    }
+    fun descargarAudio(context: Context, urlDescarga: String, nombreArchivo: String) {
+
+        // 1. Obtener el servicio DownloadManager
+        val downloadManager = context.getSystemService(DOWNLOAD_SERVICE) as DownloadManager
+
+        // 2. Crear la solicitud de descarga
+        val uri = Uri.parse(urlDescarga)
+        val request = DownloadManager.Request(uri)
+
+            // 3. Configurar la solicitud
+            .setTitle(nombreArchivo) // Título que se muestra en la notificación
+            .setDescription("Descargando audio...") // Descripción
+
+            // Permite la descarga solo en Wi-Fi si es necesario, si no, usa NETWORK_MOBILE
+            .setAllowedNetworkTypes(DownloadManager.Request.NETWORK_WIFI or DownloadManager.Request.NETWORK_MOBILE)
+
+            // Mostrar la descarga en la barra de notificaciones
+            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+
+            // Establecer dónde guardar el archivo
+            // Environment.DIRECTORY_DOWNLOADS es la carpeta de Descargas del sistema
+            .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, nombreArchivo)
+
+        // 4. Poner en cola la descarga
+        downloadManager.enqueue(request)
     }
 
     override fun onResume() {
@@ -322,6 +355,11 @@ class BirdDetailActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     override fun onClick(p0: View) {
+        var NombreArchivo: List<String>
+        NombreArchivo = currentSongUrl.split("/")
+        var NombreFinal: String
+        NombreFinal = NombreArchivo[(NombreArchivo.size) - 1].removeSuffix(".json")
+
         when (p0.id) {
             R.id.dataSheetButton -> dataSheetTextView.visibility = View.VISIBLE
             R.id.playSongButton -> if (currentSongUrl.isNotEmpty()) {
@@ -332,6 +370,11 @@ class BirdDetailActivity : AppCompatActivity(), View.OnClickListener {
                 Toast.makeText(this, "No hay URL de canto disponible.", Toast.LENGTH_SHORT).show()
                 dataSheetTextView.text = "Cancion no disponible"
             }
+            R.id.buttonDescargaSonido -> descargarAudio(
+                this,
+                "http://190.67.175.223:8000/audio-reproducible/" + NombreFinal,
+                NombreFinal
+            )
         }
     }
 
